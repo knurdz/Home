@@ -26,7 +26,7 @@ If `prisma migrate` fails on older MariaDB (`mysql.proc`), the repo uses `npm ru
 
 ## Hostinger production
 
-1. Create a **Node.js** app from the GitHub repo (Next.js, Node 20+).
+1. Create a **Node.js** app from the GitHub repo (Next.js, Node 20+). **Build command:** `npm run build` (uses **webpack**, not Turbopack — shared hosting often breaks Turbopack on `globals.css`). **Start:** `npm run start`. If the host runs `npm install --omit=dev`, ensure install includes dev deps for the build step, or rely on Tailwind/PostCSS already listed in `dependencies`.
 2. Create **MySQL** on Hostinger and link it to the app. Ensure `DATABASE_URL` uses host `127.0.0.1`.
 3. Environment variables (minimum):
 
