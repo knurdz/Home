@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { withDbFallback } from "@/lib/safe-db";
 import type { BannerBadge, BannerSlide } from "@/data/banners";
 import type { Member } from "@/data/members";
 import type { CommunityStat, CommunityValue, Protocol } from "@/data/community";
@@ -18,6 +19,7 @@ export type GalleryRecord = {
 };
 
 export async function getBannerSlides(): Promise<BannerSlide[]> {
+  return withDbFallback(async () => {
   const rows = await prisma.bannerSlide.findMany({
     orderBy: { sortOrder: "asc" },
   });
@@ -29,9 +31,11 @@ export async function getBannerSlides(): Promise<BannerSlide[]> {
     badge: row.badge as BannerBadge,
     objectPosition: row.objectPosition ?? undefined,
   }));
+  }, []);
 }
 
 export async function getCommunityBundle() {
+  return withDbFallback(async () => {
   const row = await prisma.siteSetting.findUnique({
     where: { key: "community" },
   });
@@ -53,9 +57,19 @@ export async function getCommunityBundle() {
     communityValues: value.communityValues ?? [],
     teamCounts: value.teamCounts ?? [],
   };
+  }, {
+    vision: "",
+    mission: "",
+    alwaysBuildingLine: "",
+    protocols: [],
+    communityStats: [],
+    communityValues: [],
+    teamCounts: [],
+  });
 }
 
 export async function getGalleryItems(): Promise<GalleryRecord[]> {
+  return withDbFallback(async () => {
   const rows = await prisma.galleryItem.findMany({
     orderBy: [{ date: "desc" }, { sortOrder: "asc" }],
   });
@@ -70,6 +84,7 @@ export async function getGalleryItems(): Promise<GalleryRecord[]> {
     category: row.category,
     tags: (row.tags as string[]) ?? [],
   }));
+  }, []);
 }
 
 export type PartnerProjectLink = {
@@ -92,6 +107,7 @@ export type PartnerRecord = {
 };
 
 export async function getPartners(): Promise<PartnerRecord[]> {
+  return withDbFallback(async () => {
   const rows = await prisma.partner.findMany({ orderBy: { sortOrder: "asc" } });
   return rows.map((row) => ({
     id: row.id,
@@ -104,21 +120,28 @@ export async function getPartners(): Promise<PartnerRecord[]> {
     type: row.type ?? undefined,
     projects: (row.projects as PartnerProjectLink[]) ?? [],
   }));
+  }, []);
 }
 
 export async function getStrategicPartner() {
-  return prisma.strategicPartner.findFirst();
+  return withDbFallback(
+    () => prisma.strategicPartner.findFirst(),
+    null,
+  );
 }
 
 export async function getHomeSettings() {
+  return withDbFallback(async () => {
   const row = await prisma.siteSetting.findUnique({ where: { key: "home" } });
   const value = (row?.value ?? {}) as { introVideoId?: string };
   return {
     introVideoId: value.introVideoId ?? "tovb5B7Ha_U",
   };
+  }, { introVideoId: "tovb5B7Ha_U" });
 }
 
 export async function getMembers(): Promise<Member[]> {
+  return withDbFallback(async () => {
   const rows = await prisma.member.findMany({ orderBy: { sortOrder: "asc" } });
   return rows.map((row) => ({
     name: row.name,
@@ -130,9 +153,11 @@ export async function getMembers(): Promise<Member[]> {
     github: row.github ?? undefined,
     linkedin: row.linkedin ?? undefined,
   }));
+  }, []);
 }
 
 export async function getTeamRoles(): Promise<TeamRoleSlot[]> {
+  return withDbFallback(async () => {
   const rows = await prisma.teamRole.findMany({ orderBy: { sortOrder: "asc" } });
   return rows.map((row) => ({
     id: row.id,
@@ -140,6 +165,7 @@ export async function getTeamRoles(): Promise<TeamRoleSlot[]> {
     memberGithub: row.memberGithub,
     level: row.level,
   }));
+  }, []);
 }
 
 export async function getTeamRolesByLevel(): Promise<TeamRoleSlot[][]> {

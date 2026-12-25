@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { withDbFallback } from "@/lib/safe-db";
 
 export interface AchievementGalleryItem {
   id: string;
@@ -34,6 +35,7 @@ export interface Achievement {
 export async function getAchievementBySlug(
   slug: string,
 ): Promise<Achievement | null> {
+  return withDbFallback(async () => {
   const row = await prisma.achievement.findUnique({ where: { slug } });
   if (!row) return null;
 
@@ -56,21 +58,26 @@ export async function getAchievementBySlug(
     },
     content: row.bodyMarkdown,
   };
+  }, null);
 }
 
 export async function getAllAchievementSlugs(): Promise<string[]> {
-  const rows = await prisma.achievement.findMany({ select: { slug: true } });
-  return rows.map((row) => row.slug);
+  return withDbFallback(async () => {
+    const rows = await prisma.achievement.findMany({ select: { slug: true } });
+    return rows.map((row) => row.slug);
+  }, []);
 }
 
 export async function getAllAchievements(): Promise<Achievement[]> {
-  const rows = await prisma.achievement.findMany({
-    orderBy: { orderNum: "asc" },
-  });
-  const list: Achievement[] = [];
-  for (const row of rows) {
-    const item = await getAchievementBySlug(row.slug);
-    if (item) list.push(item);
-  }
-  return list;
+  return withDbFallback(async () => {
+    const rows = await prisma.achievement.findMany({
+      orderBy: { orderNum: "asc" },
+    });
+    const list: Achievement[] = [];
+    for (const row of rows) {
+      const item = await getAchievementBySlug(row.slug);
+      if (item) list.push(item);
+    }
+    return list;
+  }, []);
 }

@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { withDbFallback } from "@/lib/safe-db";
 import type {
   EventData,
   EventGalleryItem,
@@ -111,17 +112,23 @@ function mapEventRow(row: {
 }
 
 export async function getEventBySlug(slug: string): Promise<EventData | null> {
-  const row = await prisma.event.findUnique({ where: { slug } });
-  if (!row) return null;
-  return mapEventRow(row);
+  return withDbFallback(async () => {
+    const row = await prisma.event.findUnique({ where: { slug } });
+    if (!row) return null;
+    return mapEventRow(row);
+  }, null);
 }
 
 export async function getAllEventSlugs(): Promise<string[]> {
-  const rows = await prisma.event.findMany({ select: { slug: true } });
-  return rows.map((row) => row.slug);
+  return withDbFallback(async () => {
+    const rows = await prisma.event.findMany({ select: { slug: true } });
+    return rows.map((row) => row.slug);
+  }, []);
 }
 
 export async function getAllEvents(): Promise<EventData[]> {
-  const rows = await prisma.event.findMany({ orderBy: { orderNum: "asc" } });
-  return rows.map(mapEventRow);
+  return withDbFallback(async () => {
+    const rows = await prisma.event.findMany({ orderBy: { orderNum: "asc" } });
+    return rows.map(mapEventRow);
+  }, []);
 }

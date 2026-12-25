@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { withDbFallback } from "@/lib/safe-db";
 import { sortBlogPosts, type BlogSortOption } from "@/lib/blog-sort";
 
 export type { BlogSortOption } from "@/lib/blog-sort";
@@ -28,6 +29,7 @@ export interface BlogPost {
 }
 
 export async function getBlogBySlug(slug: string): Promise<BlogPost | null> {
+  return withDbFallback(async () => {
   const row = await prisma.blogPost.findUnique({ where: { slug } });
   if (!row || !row.published) return null;
 
@@ -53,14 +55,17 @@ export async function getBlogBySlug(slug: string): Promise<BlogPost | null> {
     },
     content: row.bodyMarkdown,
   };
+  }, null);
 }
 
 export async function getAllBlogSlugs(): Promise<string[]> {
-  const rows = await prisma.blogPost.findMany({
-    where: { published: true },
-    select: { slug: true },
-  });
-  return rows.map((row) => row.slug);
+  return withDbFallback(async () => {
+    const rows = await prisma.blogPost.findMany({
+      where: { published: true },
+      select: { slug: true },
+    });
+    return rows.map((row) => row.slug);
+  }, []);
 }
 
 export { sortBlogPosts } from "@/lib/blog-sort";
@@ -68,11 +73,13 @@ export { sortBlogPosts } from "@/lib/blog-sort";
 export async function getAllBlogPosts(
   sortBy: BlogSortOption = "newest",
 ): Promise<BlogPost[]> {
-  const rows = await prisma.blogPost.findMany({ where: { published: true } });
-  const posts: BlogPost[] = [];
-  for (const row of rows) {
-    const post = await getBlogBySlug(row.slug);
-    if (post) posts.push(post);
-  }
-  return sortBlogPosts(posts, sortBy);
+  return withDbFallback(async () => {
+    const rows = await prisma.blogPost.findMany({ where: { published: true } });
+    const posts: BlogPost[] = [];
+    for (const row of rows) {
+      const post = await getBlogBySlug(row.slug);
+      if (post) posts.push(post);
+    }
+    return sortBlogPosts(posts, sortBy);
+  }, []);
 }

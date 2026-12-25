@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { withDbFallback } from "@/lib/safe-db";
 import type { Project } from "@/data/projects";
 
 export interface ProjectMatter {
@@ -20,6 +21,7 @@ export interface ProjectContent {
 export async function getProjectBySlug(
   slug: string,
 ): Promise<ProjectContent | null> {
+  return withDbFallback(async () => {
   const row = await prisma.project.findUnique({ where: { slug } });
   if (!row) return null;
 
@@ -36,11 +38,14 @@ export async function getProjectBySlug(
     },
     content: row.bodyMarkdown,
   };
+  }, null);
 }
 
 export async function getAllProjectSlugs(): Promise<string[]> {
-  const rows = await prisma.project.findMany({ select: { slug: true } });
-  return rows.map((row) => row.slug);
+  return withDbFallback(async () => {
+    const rows = await prisma.project.findMany({ select: { slug: true } });
+    return rows.map((row) => row.slug);
+  }, []);
 }
 
 export type ProjectListItem = Project & {
@@ -49,6 +54,7 @@ export type ProjectListItem = Project & {
 };
 
 export async function getAllProjectsForList(): Promise<ProjectListItem[]> {
+  return withDbFallback(async () => {
   const rows = await prisma.project.findMany({ orderBy: { sortOrder: "asc" } });
   return rows.map((row) => ({
     name: row.name,
@@ -61,15 +67,18 @@ export async function getAllProjectsForList(): Promise<ProjectListItem[]> {
     banner: row.banner,
     bannerLight: row.bannerLight ?? undefined,
   }));
+  }, []);
 }
 
 export async function getFeaturedAndUpcomingProjects(): Promise<{
   featured: ProjectListItem[];
   upcoming: ProjectListItem[];
 }> {
-  const all = await getAllProjectsForList();
-  return {
-    featured: all.filter((p) => !p.upcoming),
-    upcoming: all.filter((p) => p.upcoming),
-  };
+  return withDbFallback(async () => {
+    const all = await getAllProjectsForList();
+    return {
+      featured: all.filter((p) => !p.upcoming),
+      upcoming: all.filter((p) => p.upcoming),
+    };
+  }, { featured: [], upcoming: [] });
 }
