@@ -1,11 +1,12 @@
-import { strategicPartner } from "@/data/strategic-partner";
-import { staticAssetUrl } from "@/lib/static-assets";
-
 type StrategicPartnerSectionProps = {
+  name: string;
+  logo: string;
   className?: string;
 };
 
 export default function StrategicPartnerSection({
+  name,
+  logo,
   className = "",
 }: StrategicPartnerSectionProps) {
   return (
@@ -45,15 +46,15 @@ export default function StrategicPartnerSection({
               <div className="flex justify-center mb-5 sm:mb-8">
                 <div className="p-5 sm:p-8 md:p-10 rounded-xl border border-border bg-background-alt/80 w-full max-w-sm sm:max-w-none sm:w-auto">
                   <img
-                    src={staticAssetUrl(strategicPartner.logo)}
-                    alt={`${strategicPartner.name} logo`}
+                    src={logo}
+                    alt={`${name} logo`}
                     className="strategic-partner-logo h-14 sm:h-20 md:h-28 w-auto max-w-full object-contain mx-auto"
                   />
                 </div>
               </div>
 
               <h3 className="text-lg sm:text-2xl md:text-3xl font-bold mono-font text-foreground px-2 leading-snug text-balance">
-                {strategicPartner.name}
+                {name}
               </h3>
             </div>
           </div>

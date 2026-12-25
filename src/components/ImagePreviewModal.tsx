@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, type ReactNode } from "react";
-import AppwriteStaticImage from "@/components/AppwriteStaticImage";
+import StaticImage from "@/components/StaticImage";
 
 type ImagePreviewModalProps = {
   open: boolean;
@@ -81,7 +81,7 @@ export default function ImagePreviewModal({
         onClick={(e) => e.stopPropagation()}
       >
         <div className="relative flex-1 min-h-0 w-full bg-black/5 flex items-center justify-center overflow-hidden">
-          <AppwriteStaticImage
+          <StaticImage
             src={src}
             alt={alt}
             width={imageWidth}

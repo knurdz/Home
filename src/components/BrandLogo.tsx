@@ -1,10 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { staticAssetUrl } from "@/lib/static-assets";
 
-const LOGO_DARK = staticAssetUrl("/logo/knurdz-logo-horizontal.png");
-const LOGO_LIGHT = staticAssetUrl("/logo/knurdz-logo-horizontal-light.png");
+const LOGO_DARK = "/logo/knurdz-logo-horizontal.png";
+const LOGO_LIGHT = "/logo/knurdz-logo-horizontal-light.png";
 
 type BrandLogoProps = {
   className?: string;

@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { communityValues } from "@/data/community";
+import type { CommunityValue } from "@/data/community";
 
 const valueIcons: Record<string, ReactNode> = {
   innovation: <CpuChipIcon />,
@@ -7,7 +7,11 @@ const valueIcons: Record<string, ReactNode> = {
   learning: <TerminalIcon />,
 };
 
-export default function ValuesSection() {
+export default function ValuesSection({
+  communityValues,
+}: {
+  communityValues: CommunityValue[];
+}) {
   return (
     <div className="border-t border-border pt-10 sm:pt-12 md:pt-14">
       <p className="mono-font text-xs text-green-500/80 mb-6 sm:mb-8">// core.values</p>

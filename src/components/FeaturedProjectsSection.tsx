@@ -1,12 +1,11 @@
 import Link from "next/link";
-import type { Project } from "@/data/projects";
-import { getProjectBySlug } from "@/lib/projects";
+import type { ProjectListItem } from "@/lib/projects";
 import PreviewCardImage from "@/components/PreviewCardImage";
 
 export default function FeaturedProjectsSection({
   projects,
 }: {
-  projects: Project[];
+  projects: ProjectListItem[];
 }) {
   return (
     <section id="projects" className="relative py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-6">
@@ -34,8 +33,7 @@ export default function FeaturedProjectsSection({
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
           {projects.map((project) => {
-            const content = getProjectBySlug(project.slug);
-            const banner = content?.frontmatter.banner;
+            const banner = project.banner;
 
             return (
               <Link
@@ -46,7 +44,7 @@ export default function FeaturedProjectsSection({
                 {banner && (
                   <PreviewCardImage
                     src={banner}
-                    srcLight={content?.frontmatter.bannerLight}
+                    srcLight={project.bannerLight}
                   />
                 )}
 

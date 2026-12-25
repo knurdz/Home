@@ -1,6 +1,6 @@
 "use client";
 
-import AppwriteStaticImage from "@/components/AppwriteStaticImage";
+import StaticImage from "@/components/StaticImage";
 import Link from "next/link";
 import {
   getEventStatusLabel,
@@ -33,7 +33,7 @@ export default function EventsList({ events }: { events: EventData[] }) {
         >
           <div className="relative w-full aspect-[4/3] sm:aspect-[21/9] md:aspect-[2.4/1] bg-background-alt overflow-hidden isolate">
             <div className="absolute inset-0 overflow-hidden">
-              <AppwriteStaticImage
+              <StaticImage
                 src={event.image}
                 alt=""
                 fill
@@ -51,7 +51,7 @@ export default function EventsList({ events }: { events: EventData[] }) {
             />
             <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-6 md:p-8 z-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:gap-5 md:gap-6 on-dark-surface">
               <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-                <AppwriteStaticImage
+                <StaticImage
                   src={event.logo}
                   alt=""
                   width={72}
@@ -60,7 +60,7 @@ export default function EventsList({ events }: { events: EventData[] }) {
                   fallbackWidth={160}
                 />
                 {event.secondaryLogo && (
-                  <AppwriteStaticImage
+                  <StaticImage
                     src={event.secondaryLogo}
                     alt=""
                     width={72}

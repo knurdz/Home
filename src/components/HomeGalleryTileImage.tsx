@@ -1,6 +1,6 @@
 "use client";
 
-import AppwriteStaticImage from "@/components/AppwriteStaticImage";
+import StaticImage from "@/components/StaticImage";
 
 type HomeGalleryTileImageProps = {
   src: string;
@@ -18,7 +18,7 @@ export default function HomeGalleryTileImage({
   className = "",
 }: HomeGalleryTileImageProps) {
   return (
-    <AppwriteStaticImage
+    <StaticImage
       src={src}
       alt={alt}
       fill

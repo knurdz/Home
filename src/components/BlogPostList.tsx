@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import AppwriteStaticImage from "@/components/AppwriteStaticImage";
+import StaticImage from "@/components/StaticImage";
 import {
   SortToolbarIcon,
   ToolbarIconSelect,
@@ -52,7 +52,7 @@ function PostThumbnail({
 
   return (
     <div className={frameClass}>
-      <AppwriteStaticImage
+      <StaticImage
         src={image}
         alt=""
         fill

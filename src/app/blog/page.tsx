@@ -5,8 +5,10 @@ import BlogPostList from "@/components/BlogPostList";
 import BlogFontSelector, { BlogFontRoot } from "@/components/BlogFontSelector";
 import { getAllBlogPosts } from "@/lib/blog";
 
-export default function BlogPage() {
-  const posts = getAllBlogPosts("newest");
+export const revalidate = 60;
+
+export default async function BlogPage() {
+  const posts = await getAllBlogPosts("newest");
 
   return (
     <>

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import galleryData from "@/data/gallery.json";
+import type { GalleryRecord } from "@/lib/cms";
 import HomeGalleryTileImage from "@/components/HomeGalleryTileImage";
 
 interface GalleryItem {
@@ -13,12 +13,16 @@ interface GalleryItem {
   objectPosition?: string;
 }
 
-function getAllGalleryItems(): GalleryItem[] {
-  return [
-    ...galleryData.events,
-    ...galleryData.projects,
-    ...galleryData.team,
-  ];
+function getAllGalleryItems(items: GalleryRecord[]): GalleryItem[] {
+  return items.map((item) => ({
+    id: item.id,
+    title: item.title,
+    description: item.description,
+    src: item.src,
+    alt: item.alt,
+    date: item.date,
+    category: item.category,
+  }));
 }
 
 /** Side tiles: distinct from the hero (not the next 3 by date). */
@@ -58,8 +62,8 @@ const homeGallerySideItems: GalleryItem[] = [
   },
 ];
 
-function getHomeGalleryHero(): GalleryItem | undefined {
-  return getAllGalleryItems()
+function getHomeGalleryHero(items: GalleryRecord[]): GalleryItem | undefined {
+  return getAllGalleryItems(items)
     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())[0];
 }
 
@@ -99,8 +103,12 @@ function GalleryTile({
   );
 }
 
-export default function HomeGalleryTeaser() {
-  const hero = getHomeGalleryHero();
+export default function HomeGalleryTeaser({
+  galleryItems,
+}: {
+  galleryItems: GalleryRecord[];
+}) {
+  const hero = getHomeGalleryHero(galleryItems);
   const side = homeGallerySideItems;
 
   if (!hero) return null;

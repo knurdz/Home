@@ -1,6 +1,6 @@
 "use client";
 
-import AppwriteStaticImage from "@/components/AppwriteStaticImage";
+import StaticImage from "@/components/StaticImage";
 import { useEffect, useState } from "react";
 
 interface PreviewCardImageProps {
@@ -63,7 +63,7 @@ export default function PreviewCardImage({
     <div className="relative w-full aspect-[2/1] overflow-hidden bg-background-alt isolate">
       <div className="absolute inset-0 overflow-hidden">
         {mounted ? (
-          <AppwriteStaticImage
+          <StaticImage
             key={imageSrc}
             src={imageSrc}
             alt={alt}

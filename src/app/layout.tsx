@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, JetBrains_Mono, Source_Serif_4 } from "next/font/google";
+import { Space_Grotesk, JetBrains_Mono, Source_Serif_4, Geist } from "next/font/google";
 import { BlogFontProvider } from "@/hooks/useBlogFont";
 import { READING_FONT_INIT_SCRIPT } from "@/lib/blog-font";
-import { resolveAssetUrlForMetadata, appwriteOrigin } from "@/lib/static-assets";
+import { resolveAssetUrlForMetadata } from "@/lib/static-assets";
 import "./globals.css";
+import { cn } from "@/lib/utils";
+
+const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -114,15 +117,13 @@ const websiteJsonLd = {
     "From code to silicon and social impact. A tech community building open-source projects that matter.",
 };
 
-const APPWRITE_ORIGIN = appwriteOrigin();
-
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning className={cn("font-sans", geist.variable)}>
       <head>
         <link rel="icon" href="/favicon.ico" sizes="48x48" />
         <link
@@ -131,12 +132,6 @@ export default function RootLayout({
           type="image/png"
           sizes="32x32"
         />
-        {APPWRITE_ORIGIN ? (
-          <>
-            <link rel="dns-prefetch" href={APPWRITE_ORIGIN} />
-            <link rel="preconnect" href={APPWRITE_ORIGIN} crossOrigin="" />
-          </>
-        ) : null}
         <script
           dangerouslySetInnerHTML={{ __html: READING_FONT_INIT_SCRIPT }}
         />

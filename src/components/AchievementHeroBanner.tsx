@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type CSSProperties } from "react";
-import AppwriteStaticImage from "@/components/AppwriteStaticImage";
+import StaticImage from "@/components/StaticImage";
 import type { AchievementMatter } from "@/lib/achievements";
 import ImagePreviewModal from "@/components/ImagePreviewModal";
 import DetailBannerToolbar from "@/components/DetailBannerToolbar";
@@ -43,7 +43,7 @@ export default function AchievementHeroBanner({
           <div
             className={`relative w-full ${heroHeightClass} bg-background-alt overflow-hidden isolate flex items-start justify-center p-4 sm:p-8 md:p-12`}
           >
-            <AppwriteStaticImage
+            <StaticImage
               src={frontmatter.image}
               alt={frontmatter.title}
               width={frontmatter.imageWidth ?? 1200}
@@ -59,7 +59,7 @@ export default function AchievementHeroBanner({
           <div
             className={`relative w-full ${heroHeightClass} overflow-hidden isolate`}
           >
-            <AppwriteStaticImage
+            <StaticImage
               src={frontmatter.image}
               alt={frontmatter.title}
               fill

@@ -1,5 +1,5 @@
 "use client";
-import AppwriteStaticImage from "@/components/AppwriteStaticImage";
+import StaticImage from "@/components/StaticImage";
 import { useState, useEffect } from "react";
 
 interface BannerImagePropos {
@@ -29,7 +29,7 @@ export default function BannerImage({
   }, []);
 
   return (
-    <AppwriteStaticImage
+    <StaticImage
       key={title}
       src={theme === "light" && srcLight ? srcLight : srcDark}
       alt={title}

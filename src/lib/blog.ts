@@ -1,9 +1,4 @@
-import fs from "fs";
-import path from "path";
-import matter from "gray-matter";
-
-const CONTENT_DIR = path.join(process.cwd(), "src/content/blog");
-
+import { prisma } from "@/lib/prisma";
 import { sortBlogPosts, type BlogSortOption } from "@/lib/blog-sort";
 
 export type { BlogSortOption } from "@/lib/blog-sort";
@@ -32,33 +27,52 @@ export interface BlogPost {
   content: string;
 }
 
-export function getBlogBySlug(slug: string): BlogPost | null {
-  const filePath = path.join(CONTENT_DIR, `${slug}.md`);
-  if (!fs.existsSync(filePath)) return null;
-
-  const raw = fs.readFileSync(filePath, "utf-8");
-  const { data, content } = matter(raw);
+export async function getBlogBySlug(slug: string): Promise<BlogPost | null> {
+  const row = await prisma.blogPost.findUnique({ where: { slug } });
+  if (!row || !row.published) return null;
 
   return {
-    slug,
-    frontmatter: data as BlogMatter,
-    content,
+    slug: row.slug,
+    frontmatter: {
+      title: row.title,
+      date: row.date.toISOString().slice(0, 10),
+      description: row.description,
+      author: row.author,
+      authorImage: row.authorImage ?? undefined,
+      order: row.orderNum ?? undefined,
+      image: row.image ?? undefined,
+      tags: (row.tags as string[] | null) ?? undefined,
+      sourceUrl: row.sourceUrl ?? undefined,
+      readTime: row.readTime ?? undefined,
+      imagePosition:
+        (row.imagePosition as BlogMatter["imagePosition"]) ?? undefined,
+      imageObjectPosition: row.imageObjectPosition ?? undefined,
+      imageFit: (row.imageFit as BlogMatter["imageFit"]) ?? undefined,
+      imageWidth: row.imageWidth ?? undefined,
+      imageHeight: row.imageHeight ?? undefined,
+    },
+    content: row.bodyMarkdown,
   };
 }
 
-export function getAllBlogSlugs(): string[] {
-  if (!fs.existsSync(CONTENT_DIR)) return [];
-  return fs
-    .readdirSync(CONTENT_DIR)
-    .filter((f) => f.endsWith(".md"))
-    .map((f) => f.replace(".md", ""));
+export async function getAllBlogSlugs(): Promise<string[]> {
+  const rows = await prisma.blogPost.findMany({
+    where: { published: true },
+    select: { slug: true },
+  });
+  return rows.map((row) => row.slug);
 }
 
 export { sortBlogPosts } from "@/lib/blog-sort";
 
-export function getAllBlogPosts(sortBy: BlogSortOption = "newest"): BlogPost[] {
-  const posts = getAllBlogSlugs()
-    .map((slug) => getBlogBySlug(slug))
-    .filter((p): p is BlogPost => p !== null);
+export async function getAllBlogPosts(
+  sortBy: BlogSortOption = "newest",
+): Promise<BlogPost[]> {
+  const rows = await prisma.blogPost.findMany({ where: { published: true } });
+  const posts: BlogPost[] = [];
+  for (const row of rows) {
+    const post = await getBlogBySlug(row.slug);
+    if (post) posts.push(post);
+  }
   return sortBlogPosts(posts, sortBy);
 }

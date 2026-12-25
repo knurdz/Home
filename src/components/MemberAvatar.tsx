@@ -1,9 +1,8 @@
 "use client";
 
-import AppwriteStaticImage from "@/components/AppwriteStaticImage";
-import { useEffect, useMemo, useRef, useState } from "react";
+import StaticImage from "@/components/StaticImage";
+import { useEffect, useMemo, useState } from "react";
 import { Member, withMemberImageVersion } from "@/data/members";
-import { staticAssetImageFallbacks } from "@/lib/static-assets";
 
 interface MemberAvatarProps {
   member: Member;
@@ -11,7 +10,6 @@ interface MemberAvatarProps {
 }
 
 const TEAM_IMAGE_EXTENSIONS = ["png", "jpg", "jpeg"] as const;
-const AVATAR_WIDTH = 256;
 
 function MemberImageAttempt({
   path,
@@ -24,35 +22,17 @@ function MemberImageAttempt({
   priority: boolean;
   onFailed: () => void;
 }) {
-  const isLocal = path.startsWith("/");
-  const imgSrc = isLocal ? path : path;
-  const maxAttempts = isLocal
-    ? 1 + staticAssetImageFallbacks(path, AVATAR_WIDTH, 80).length
-    : 1;
-  const attemptsRef = useRef(0);
-
-  useEffect(() => {
-    attemptsRef.current = 0;
-  }, [path]);
-
-  const handleError = () => {
-    attemptsRef.current += 1;
-    if (attemptsRef.current >= maxAttempts) {
-      onFailed();
-    }
-  };
-
   return (
-    <AppwriteStaticImage
-      src={imgSrc}
+    <StaticImage
+      src={path}
       alt={alt}
       fill
       sizes="(max-width: 768px) 80px, 144px"
       className="object-cover transition-opacity duration-300"
-      onError={handleError}
+      onError={onFailed}
       priority={priority}
       loading={priority ? "eager" : "lazy"}
-      fallbackWidth={AVATAR_WIDTH}
+      fallbackWidth={256}
     />
   );
 }

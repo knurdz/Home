@@ -6,8 +6,13 @@ import { getAllProjectSlugs } from "@/lib/projects";
 
 const BASE_URL = "https://knurdz.org";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const slugs = getAllProjectSlugs();
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const [slugs, eventSlugs, achievementSlugs, blogSlugs] = await Promise.all([
+    getAllProjectSlugs(),
+    getAllEventSlugs(),
+    getAllAchievementSlugs(),
+    getAllBlogSlugs(),
+  ]);
 
   const staticRoutes: MetadataRoute.Sitemap = [
     {
@@ -67,7 +72,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  const eventSlugs = getAllEventSlugs();
   const eventRoutes: MetadataRoute.Sitemap = eventSlugs.map((slug) => ({
     url: `${BASE_URL}/events/${slug}`,
     lastModified: new Date(),
@@ -75,17 +79,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.75,
   }));
 
-  const achievementSlugs = getAllAchievementSlugs();
   const achievementRoutes: MetadataRoute.Sitemap = achievementSlugs.map(
     (slug) => ({
       url: `${BASE_URL}/achievements/${slug}`,
       lastModified: new Date(),
       changeFrequency: "monthly" as const,
       priority: 0.7,
-    })
+    }),
   );
 
-  const blogSlugs = getAllBlogSlugs();
   const blogRoutes: MetadataRoute.Sitemap = blogSlugs.map((slug) => ({
     url: `${BASE_URL}/blog/${slug}`,
     lastModified: new Date(),

@@ -1,5 +1,3 @@
-import { staticAssetUrl } from "@/lib/static-assets";
-
 type PartnerLogoProps = {
   src: string;
   srcLight?: string;
@@ -13,19 +11,16 @@ export default function PartnerLogo({
   alt,
   className = "",
 }: PartnerLogoProps) {
-  const resolved = staticAssetUrl(src);
-  const resolvedLight = srcLight ? staticAssetUrl(srcLight) : undefined;
-
-  if (resolvedLight) {
+  if (srcLight) {
     return (
       <>
         <img
-          src={resolved}
+          src={src}
           alt={alt}
           className={`partner-logo logo-dark ${className}`.trim()}
         />
         <img
-          src={resolvedLight}
+          src={srcLight}
           alt={alt}
           className={`partner-logo logo-light ${className}`.trim()}
         />
@@ -35,7 +30,7 @@ export default function PartnerLogo({
 
   return (
     <img
-      src={resolved}
+      src={src}
       alt={alt}
       className={`partner-logo ${className}`.trim()}
     />

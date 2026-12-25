@@ -1,0 +1,175 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model AdminUser {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  passwordHash String    @map("password_hash")
+  lastLoginAt  DateTime? @map("last_login_at")
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+}
+
+model SiteSetting {
+  key   String @id
+  value Json
+}
+
+model BannerSlide {
+  id             String @id
+  image          String
+  title          String @db.VarChar(500)
+  description    String @db.Text
+  badge          String
+  objectPosition String? @map("object_position")
+  sortOrder      Int    @default(0) @map("sort_order")
+}
+
+model GalleryItem {
+  id          String   @id
+  section     String
+  title       String   @db.VarChar(500)
+  description String   @db.Text
+  src         String
+  alt         String   @db.VarChar(500)
+  date        DateTime @db.Date
+  category    String
+  tags        Json?
+  sortOrder   Int      @default(0) @map("sort_order")
+}
+
+model Partner {
+  id            String @id @default(cuid())
+  name          String
+  logo          String
+  logoLight     String? @map("logo_light")
+  logoClassName String? @map("logo_class_name")
+  website       String
+  description   String @db.Text
+  type          String?
+  projects      Json   @default("[]")
+  sortOrder     Int    @default(0) @map("sort_order")
+}
+
+model StrategicPartner {
+  id   String @id @default("default")
+  name String
+  logo String
+}
+
+model Member {
+  id           String  @id @default(cuid())
+  name         String
+  nickname     String?
+  role         String
+  bio          String  @db.Text
+  image        String
+  imageVersion Int?    @map("image_version")
+  github       String?
+  linkedin     String?
+  sortOrder    Int     @default(0) @map("sort_order")
+}
+
+model TeamRole {
+  id           String @id
+  title        String
+  memberGithub String @map("member_github")
+  level        Int
+  sortOrder    Int    @default(0) @map("sort_order")
+}
+
+model Project {
+  slug          String  @id
+  name          String
+  title         String
+  description   String  @db.Text
+  tags          Json
+  branch        String
+  commit        String
+  license       String?
+  upcoming      Boolean @default(false)
+  banner        String
+  bannerLight   String? @map("banner_light")
+  bodyMarkdown  String  @db.LongText @map("body_markdown")
+  sortOrder     Int     @default(0) @map("sort_order")
+}
+
+model Event {
+  slug                        String @id
+  orderNum                    Int    @map("order_num")
+  name                        String
+  tagline                     String @db.Text
+  summary                     String @db.Text
+  description                 String @db.Text
+  url                         String?
+  role                        String
+  client                      String
+  eventOrganizers             Json   @map("event_organizers")
+  eventOrganizersNote         String @db.Text @map("event_organizers_note")
+  image                       String
+  logo                        String
+  secondaryLogo               String? @map("secondary_logo")
+  tags                        Json
+  showPlatformDetails         Boolean @map("show_platform_details")
+  platformIntro               String? @db.Text @map("platform_intro")
+  problem                     String? @db.Text
+  publicExperienceIntro       String? @db.Text @map("public_experience_intro")
+  publicPlatformFeatures      Json?   @map("public_platform_features")
+  organizerIntro              String? @db.Text @map("organizer_intro")
+  organizerModules            Json?   @map("organizer_modules")
+  infrastructure              String? @db.Text
+  collaboration               Json?
+  plannedHighlights           Json?   @map("planned_highlights")
+  programPhases               Json?   @map("program_phases")
+  statusNote                  String  @db.Text @map("status_note")
+  partnershipQuote            String? @db.Text @map("partnership_quote")
+  partnershipQuoteAttribution String? @map("partnership_quote_attribution")
+  status                      String
+  gallery                     Json?
+  gallerySections             Json?   @map("gallery_sections")
+  bodyMarkdown                String  @db.LongText @map("body_markdown")
+}
+
+model Achievement {
+  slug                String   @id
+  title               String
+  date                DateTime @db.Date
+  description         String   @db.Text
+  image               String?
+  category            String?
+  orderNum            Int      @map("order_num")
+  gallery             Json?
+  imagePosition       String?  @map("image_position")
+  imageObjectPosition String?  @map("image_object_position")
+  imageFit            String?  @map("image_fit")
+  imageWidth          Int?     @map("image_width")
+  imageHeight         Int?     @map("image_height")
+  bodyMarkdown        String   @db.LongText @map("body_markdown")
+}
+
+model BlogPost {
+  slug                String   @id
+  title               String
+  date                DateTime @db.Date
+  description         String   @db.Text
+  author              String
+  authorImage         String?  @map("author_image")
+  orderNum            Int?     @map("order_num")
+  image               String?
+  tags                Json?
+  sourceUrl           String?  @map("source_url")
+  readTime            String?  @map("read_time")
+  imagePosition       String?  @map("image_position")
+  imageObjectPosition String?  @map("image_object_position")
+  imageFit            String?  @map("image_fit")
+  imageWidth          Int?     @map("image_width")
+  imageHeight         Int?     @map("image_height")
+  bodyMarkdown        String   @db.LongText @map("body_markdown")
+  published           Boolean  @default(true)
+}

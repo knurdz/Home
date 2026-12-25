@@ -1,8 +1,12 @@
 import Link from "next/link";
 import PartnerLogo from "@/components/PartnerLogo";
-import { partners } from "@/data/partners";
+import type { PartnerRecord } from "@/lib/cms";
 
-export default function PartnersPreviewSection() {
+export default function PartnersPreviewSection({
+  partners,
+}: {
+  partners: PartnerRecord[];
+}) {
   const previewPartners = partners.filter(
     (partner) => partner.type !== "Strategic Partner",
   );

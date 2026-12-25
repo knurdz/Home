@@ -31,12 +31,13 @@ function formatDate(date: string) {
 }
 
 export async function generateStaticParams() {
-  return getAllAchievementSlugs().map((slug) => ({ slug }));
+  const slugs = await getAllAchievementSlugs();
+  return slugs.map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const achievement = getAchievementBySlug(slug);
+  const achievement = await getAchievementBySlug(slug);
   if (!achievement) return { title: "Achievement Not Found" };
 
   const { frontmatter } = achievement;
@@ -60,7 +61,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function AchievementDetailPage({ params }: PageProps) {
   const { slug } = await params;
-  const achievement = getAchievementBySlug(slug);
+  const achievement = await getAchievementBySlug(slug);
   if (!achievement) notFound();
 
   const { frontmatter, content } = achievement;

@@ -1,6 +1,6 @@
 "use client";
 
-import AppwriteStaticImage from "@/components/AppwriteStaticImage";
+import StaticImage from "@/components/StaticImage";
 import { formatDate } from "@/lib/format-date";
 
 interface BlogAuthorProps {
@@ -28,7 +28,7 @@ export default function BlogAuthor({
   return (
     <div className="flex items-center gap-3">
       {image ? (
-        <AppwriteStaticImage
+        <StaticImage
           src={image}
           alt={name}
           width={dimension}

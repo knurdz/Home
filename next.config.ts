@@ -1,6 +1,7 @@
 import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
+  output: 'standalone',
   reactStrictMode: true,
   async redirects() {
     return [
@@ -52,10 +53,6 @@ const nextConfig: NextConfig = {
     ]
   },
   images: {
-    loader: "custom",
-    loaderFile: "./src/lib/appwrite-image-loader.ts",
-    deviceSizes: [640, 828, 1080, 1200],
-    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
     localPatterns: [
       {
         pathname: '/team/**',
@@ -77,16 +74,6 @@ const nextConfig: NextConfig = {
       {
         protocol: 'https',
         hostname: 'www.github.com'
-      },
-      {
-        protocol: 'https',
-        hostname: 'sgp.cloud.appwrite.io',
-        pathname: '/v1/storage/buckets/**',
-      },
-      {
-        protocol: 'https',
-        hostname: 'cloud.appwrite.io',
-        pathname: '/v1/storage/buckets/**',
       },
     ],
   },

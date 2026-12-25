@@ -1,12 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { bannerSlides, badgeConfig, type BannerSlide } from "@/data/banners";
-import { usePlainAppwriteImageSrc } from "@/lib/use-appwrite-image-fallback";
-
+import { badgeConfig, type BannerSlide } from "@/data/banners";
 const AUTO_PLAY_MS = 3000;
 const TRANSITION_MS = 350;
-const BANNER_IMAGE_WIDTH = 1280;
 
 const slideAspectDefault =
   "aspect-[3/2] sm:aspect-[2/1] md:aspect-[11/4] lg:aspect-3/1";
@@ -42,12 +39,7 @@ function SlideContent({
   priorityImage: boolean;
 }) {
   const badge = badgeConfig[slide.badge];
-  const { src: imageSrc, onError: onImageError } = usePlainAppwriteImageSrc(
-    slide.image,
-    BANNER_IMAGE_WIDTH,
-    82,
-    imageReloadKey,
-  );
+  const imageSrc = slide.image;
 
   return (
     <>
@@ -68,7 +60,6 @@ function SlideContent({
             decoding="async"
             loading={priorityImage ? "eager" : "lazy"}
             fetchPriority={priorityImage ? "high" : "auto"}
-            onError={onImageError}
             className="banner-slider-image absolute inset-0 h-full w-full object-cover"
           />
         ) : (
@@ -108,16 +99,17 @@ function SlideContent({
 }
 
 type BannerSliderProps = {
+  slides: BannerSlide[];
   embedded?: boolean;
   className?: string;
 };
 
 export default function BannerSlider({
+  slides,
   embedded = false,
   className = "",
 }: BannerSliderProps) {
   const slideAspectBase = embedded ? slideAspectEmbedded : slideAspectDefault;
-  const slides = bannerSlides;
   const uniqueImageCount = useMemo(
     () => new Set(slides.map((s) => s.image)).size,
     [slides],

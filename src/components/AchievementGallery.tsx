@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import AppwriteStaticImage from "@/components/AppwriteStaticImage";
+import StaticImage from "@/components/StaticImage";
 import GalleryNavArrow, {
   GalleryPreviewMobileNav,
 } from "@/components/GalleryNavArrow";
@@ -53,7 +53,7 @@ function GalleryImageCard({
             </div>
           )}
 
-          <AppwriteStaticImage
+          <StaticImage
             src={image.src}
             alt={image.alt}
             fill
@@ -157,7 +157,7 @@ function GalleryPreviewModal({
 
         <div className="relative bg-card border-0 sm:border border-border rounded-t-2xl sm:rounded-xl overflow-hidden shadow-2xl flex flex-col max-h-[92dvh] sm:max-h-[85vh] md:max-h-[90vh]">
           <div className="relative flex-1 min-h-[40dvh] sm:min-h-0 w-full bg-black/5 flex items-center justify-center overflow-hidden">
-            <AppwriteStaticImage
+            <StaticImage
               key={previewImage.id}
               src={previewImage.src}
               alt={previewImage.alt}

@@ -1,4 +1,4 @@
-import { protocols } from "@/data/community";
+import type { Protocol } from "@/data/community";
 
 function ProtocolCard({ id, text }: { id: string; text: string }) {
   return (
@@ -17,7 +17,13 @@ function ProtocolCard({ id, text }: { id: string; text: string }) {
   );
 }
 
-export default function ProtocolsSection({ className = "" }: { className?: string }) {
+export default function ProtocolsSection({
+  protocols,
+  className = "",
+}: {
+  protocols: Protocol[];
+  className?: string;
+}) {
   return (
     <section className={`relative py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-6 ${className}`} id="protocols">
       <div className="container mx-auto max-w-6xl">

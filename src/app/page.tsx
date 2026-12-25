@@ -16,11 +16,19 @@ import HomeGalleryTeaser from "@/components/HomeGalleryTeaser";
 import PartnersPreviewSection from "@/components/PartnersPreviewSection";
 import StatCard from "@/components/StatCard";
 import ValuesSection from "@/components/ValuesSection";
-import { featuredProjects, upcomingProjects } from "@/data/projects";
-import { communityStats } from "@/data/community";
 import { getAllEvents } from "@/lib/events";
-
 import { getAllAchievements } from "@/lib/achievements";
+import { getFeaturedAndUpcomingProjects } from "@/lib/projects";
+import {
+  getBannerSlides,
+  getCommunityBundle,
+  getGalleryItems,
+  getHomeSettings,
+  getPartners,
+  getStrategicPartner,
+} from "@/lib/cms";
+
+export const revalidate = 60;
 
 const BASE_URL = "https://knurdz.org";
 
@@ -47,9 +55,34 @@ const organizationJsonLd = {
   },
 };
 
-export default function Home() {
-  const events = getAllEvents();
-  const achievements = getAllAchievements().slice(0, 6);
+export default async function Home() {
+  const [
+    bannerSlides,
+    community,
+    events,
+    achievements,
+    { featured, upcoming },
+    galleryItems,
+    partners,
+    strategicPartner,
+    homeSettings,
+  ] = await Promise.all([
+    getBannerSlides(),
+    getCommunityBundle(),
+    getAllEvents(),
+    getAllAchievements(),
+    getFeaturedAndUpcomingProjects(),
+    getGalleryItems(),
+    getPartners(),
+    getStrategicPartner(),
+    getHomeSettings(),
+  ]);
+
+  const achievementPreview = achievements.slice(0, 6);
+  const strategic = strategicPartner ?? {
+    name: "Brainvave Software Studios",
+    logo: "/partner-logos/brainvave.webp",
+  };
 
   return (
     <>
@@ -61,7 +94,7 @@ export default function Home() {
 
       <Navbar activePage="home" />
 
-      <BannerSlider />
+      <BannerSlider slides={bannerSlides} />
 
       {/* Hero Section */}
       <section
@@ -112,14 +145,12 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Intro Video */}
-      <HomeIntroVideo />
+      <HomeIntroVideo videoId={homeSettings.introVideoId} />
 
-      {/* Community Stats */}
       <section className="relative py-12 border-y border-border/50 bg-background-alt px-4 sm:px-6">
         <div className="container mx-auto max-w-7xl">
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6">
-            {communityStats.map((stat) => (
+            {community.communityStats.map((stat) => (
               <StatCard
                 key={stat.label}
                 number={stat.number}
@@ -131,7 +162,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Values */}
       <section id="community" className="relative py-16 md:py-24 px-4 sm:px-6">
         <div className="container mx-auto max-w-6xl">
           <div className="text-center mb-12 md:mb-16">
@@ -145,27 +175,26 @@ export default function Home() {
               What guides us as we build in the open
             </p>
           </div>
-          <ValuesSection />
+          <ValuesSection communityValues={community.communityValues} />
         </div>
       </section>
 
-      {/* Activity: Events & Achievements */}
       <EventsPreviewSection events={events} />
-      <AchievementsPreviewSection achievements={achievements} />
+      <AchievementsPreviewSection achievements={achievementPreview} />
 
-      {/* Projects */}
-      <FeaturedProjectsSection projects={featuredProjects.slice(0, 6)} />
-      <UpcomingProjectsSection projects={upcomingProjects} />
+      <FeaturedProjectsSection projects={featured.slice(0, 6)} />
+      <UpcomingProjectsSection projects={upcoming} />
 
-      {/* Gallery */}
-      <HomeGalleryTeaser />
+      <HomeGalleryTeaser galleryItems={galleryItems} />
 
-      {/* Partners */}
-      <StrategicPartnerSection className="!py-16 md:!py-24" />
-      <PartnersPreviewSection />
+      <StrategicPartnerSection
+        name={strategic.name}
+        logo={strategic.logo}
+        className="!py-16 md:!py-24"
+      />
+      <PartnersPreviewSection partners={partners} />
 
-      {/* Protocols & CTA */}
-      <ProtocolsSection />
+      <ProtocolsSection protocols={community.protocols} />
 
       <section id="cta" className="relative py-16 md:py-24 px-4 sm:px-6 bg-background-alt border-t border-border/50">
         <div className="container mx-auto max-w-5xl">

@@ -1,6 +1,6 @@
 "use client";
 
-import AppwriteStaticImage from "@/components/AppwriteStaticImage";
+import StaticImage from "@/components/StaticImage";
 import { useEffect, useState } from "react";
 
 interface LogoIconProps {
@@ -57,7 +57,7 @@ export default function LogoIcon({ width, height, className }: LogoIconProps) {
       : "/logo/knurdz-icon.svg";
 
   return (
-    <AppwriteStaticImage
+    <StaticImage
       key={theme}
       src={src}
       alt="Knurdz Logo"

@@ -1,6 +1,6 @@
 "use client";
 
-import AppwriteStaticImage from "@/components/AppwriteStaticImage";
+import StaticImage from "@/components/StaticImage";
 import type { Achievement } from "@/lib/achievements";
 
 function formatDate(date: string) {
@@ -47,7 +47,7 @@ export default function AchievementListBanner({
     return (
       <div className="relative w-full aspect-[16/10] sm:aspect-2/1 md:aspect-[21/9] lg:aspect-[2.4/1] bg-background-alt overflow-hidden isolate">
         <div className="absolute inset-0 flex items-center justify-center p-6 sm:p-10">
-          <AppwriteStaticImage
+          <StaticImage
             src={frontmatter.image}
             alt=""
             width={frontmatter.imageWidth ?? 1200}
@@ -72,7 +72,7 @@ export default function AchievementListBanner({
   return (
     <div className="relative w-full aspect-[16/10] sm:aspect-2/1 md:aspect-[21/9] lg:aspect-[2.4/1] bg-background-alt overflow-hidden isolate">
       <div className="absolute inset-0 overflow-hidden">
-        <AppwriteStaticImage
+        <StaticImage
           src={frontmatter.image}
           alt=""
           fill

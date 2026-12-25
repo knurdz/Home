@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type CSSProperties } from "react";
-import AppwriteStaticImage from "@/components/AppwriteStaticImage";
+import StaticImage from "@/components/StaticImage";
 import { formatDate } from "@/lib/format-date";
 import type { BlogMatter } from "@/lib/blog";
 import ViewImageButton from "@/components/ViewImageButton";
@@ -32,7 +32,7 @@ export default function BlogFeaturedImage({
         <div className="relative overflow-hidden rounded-lg border border-border bg-background-alt isolate">
           {frontmatter.imageFit === "contain" ? (
             <div className="flex items-center justify-center p-3 sm:p-5 md:p-6">
-              <AppwriteStaticImage
+              <StaticImage
                 src={frontmatter.image}
                 alt={frontmatter.title}
                 width={frontmatter.imageWidth ?? 1200}
@@ -45,7 +45,7 @@ export default function BlogFeaturedImage({
             </div>
           ) : (
             <div className="relative w-full aspect-[16/10] sm:aspect-[2/1]">
-              <AppwriteStaticImage
+              <StaticImage
                 src={frontmatter.image}
                 alt={frontmatter.title}
                 fill

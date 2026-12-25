@@ -1,6 +1,6 @@
 "use client";
 
-import AppwriteStaticImage from "@/components/AppwriteStaticImage";
+import StaticImage from "@/components/StaticImage";
 
 export default function EventLogo({ src, alt }: { src: string; alt: string }) {
   const isKnurdzIcon = src.includes("knurdz-icon");
@@ -8,7 +8,7 @@ export default function EventLogo({ src, alt }: { src: string; alt: string }) {
   if (isKnurdzIcon) {
     return (
       <div className="relative h-16 w-16 sm:h-20 sm:w-20 shrink-0 rounded-lg border border-border bg-black overflow-hidden">
-        <AppwriteStaticImage
+        <StaticImage
           src="/logo/knurdz-icon.png"
           alt={alt}
           fill
@@ -16,7 +16,7 @@ export default function EventLogo({ src, alt }: { src: string; alt: string }) {
           sizes="80px"
           fallbackWidth={160}
         />
-        <AppwriteStaticImage
+        <StaticImage
           src="/logo/knurdz-icon-light.png"
           alt=""
           aria-hidden
@@ -30,7 +30,7 @@ export default function EventLogo({ src, alt }: { src: string; alt: string }) {
   }
 
   return (
-    <AppwriteStaticImage
+    <StaticImage
       src={src}
       alt={alt}
       width={88}
@@ -43,7 +43,7 @@ export default function EventLogo({ src, alt }: { src: string; alt: string }) {
 
 export function EventPartnerLogo({ src, alt }: { src: string; alt: string }) {
   return (
-    <AppwriteStaticImage
+    <StaticImage
       src={src}
       alt={alt}
       width={88}

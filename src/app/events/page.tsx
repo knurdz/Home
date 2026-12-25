@@ -4,8 +4,10 @@ import ScrollIndicator from "@/components/ScrollIndicator";
 import EventsList from "@/components/EventsList";
 import { getAllEvents } from "@/lib/events";
 
-export default function EventsPage() {
-  const events = getAllEvents();
+export const revalidate = 60;
+
+export default async function EventsPage() {
+  const events = await getAllEvents();
 
   return (
     <>

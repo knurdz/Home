@@ -18,6 +18,18 @@
 # production
 /build
 
+# CMS uploads (sync separately; see npm run media:migrate-files)
+/uploads/*
+!/uploads/.gitkeep
+
+# Bulk media lives in UPLOAD_DIR, not git (logos/favicons stay in public/)
+/public/banner/
+/public/gallery/
+/public/events/
+/public/images/
+/public/partner-logos/
+/public/team/
+
 # misc
 .DS_Store
 *.pem

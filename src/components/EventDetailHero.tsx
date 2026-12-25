@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import AppwriteStaticImage from "@/components/AppwriteStaticImage";
+import StaticImage from "@/components/StaticImage";
 import ImagePreviewModal from "@/components/ImagePreviewModal";
 import DetailBannerToolbar from "@/components/DetailBannerToolbar";
 import {
@@ -28,7 +28,7 @@ export default function EventDetailHero({ event }: { event: EventData }) {
     <>
       <section className="pt-site-header-exact">
         <div className="relative w-full h-[28vh] min-h-[200px] sm:h-[38vh] sm:min-h-64 md:h-[42vh] lg:h-[48vh] overflow-hidden">
-          <AppwriteStaticImage
+          <StaticImage
             src={event.image}
             alt={`${event.name}, ${event.tagline}`}
             fill

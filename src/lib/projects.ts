@@ -1,8 +1,5 @@
-import fs from "fs";
-import path from "path";
-import matter from "gray-matter";
-
-const CONTENT_DIR = path.join(process.cwd(), "src/content/projects");
+import { prisma } from "@/lib/prisma";
+import type { Project } from "@/data/projects";
 
 export interface ProjectMatter {
   title: string;
@@ -20,23 +17,59 @@ export interface ProjectContent {
   content: string;
 }
 
-export function getProjectBySlug(slug: string): ProjectContent | null {
-  const filePath = path.join(CONTENT_DIR, `${slug}.md`);
-  if (!fs.existsSync(filePath)) return null;
-
-  const raw = fs.readFileSync(filePath, "utf-8");
-  const { data, content } = matter(raw);
+export async function getProjectBySlug(
+  slug: string,
+): Promise<ProjectContent | null> {
+  const row = await prisma.project.findUnique({ where: { slug } });
+  if (!row) return null;
 
   return {
-    frontmatter: data as ProjectMatter,
-    content,
+    frontmatter: {
+      title: row.title,
+      banner: row.banner,
+      bannerLight: row.bannerLight ?? undefined,
+      description: row.description,
+      tags: row.tags as string[],
+      branch: row.branch,
+      commit: row.commit,
+      license: row.license ?? undefined,
+    },
+    content: row.bodyMarkdown,
   };
 }
 
-export function getAllProjectSlugs(): string[] {
-  if (!fs.existsSync(CONTENT_DIR)) return [];
-  return fs
-    .readdirSync(CONTENT_DIR)
-    .filter((f) => f.endsWith(".md"))
-    .map((f) => f.replace(".md", ""));
+export async function getAllProjectSlugs(): Promise<string[]> {
+  const rows = await prisma.project.findMany({ select: { slug: true } });
+  return rows.map((row) => row.slug);
+}
+
+export type ProjectListItem = Project & {
+  banner?: string;
+  bannerLight?: string;
+};
+
+export async function getAllProjectsForList(): Promise<ProjectListItem[]> {
+  const rows = await prisma.project.findMany({ orderBy: { sortOrder: "asc" } });
+  return rows.map((row) => ({
+    name: row.name,
+    slug: row.slug,
+    branch: row.branch,
+    commit: row.commit,
+    description: row.description,
+    tags: row.tags as string[],
+    upcoming: row.upcoming,
+    banner: row.banner,
+    bannerLight: row.bannerLight ?? undefined,
+  }));
+}
+
+export async function getFeaturedAndUpcomingProjects(): Promise<{
+  featured: ProjectListItem[];
+  upcoming: ProjectListItem[];
+}> {
+  const all = await getAllProjectsForList();
+  return {
+    featured: all.filter((p) => !p.upcoming),
+    upcoming: all.filter((p) => p.upcoming),
+  };
 }

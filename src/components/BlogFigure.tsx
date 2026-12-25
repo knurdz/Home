@@ -1,5 +1,3 @@
-import { staticAssetUrl } from "@/lib/static-assets";
-
 interface BlogFigureProps {
   src?: string | Blob;
   alt?: string;
@@ -9,7 +7,7 @@ export default function BlogFigure({ src, alt }: BlogFigureProps) {
   if (!src || typeof src !== "string") return null;
 
   const resolved =
-    src.startsWith("/") || src.startsWith("http") ? staticAssetUrl(src) : src;
+    src.startsWith("/") || src.startsWith("http") ? src : src;
 
   return (
     <figure className="my-8 sm:my-10">

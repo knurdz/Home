@@ -1,8 +1,4 @@
-import fs from "fs";
-import path from "path";
-import matter from "gray-matter";
-
-const CONTENT_DIR = path.join(process.cwd(), "src/content/achievements");
+import { prisma } from "@/lib/prisma";
 
 export interface AchievementGalleryItem {
   id: string;
@@ -23,7 +19,6 @@ export interface AchievementMatter {
   order: number;
   gallery?: AchievementGalleryItem[];
   imagePosition?: "top" | "center" | "bottom";
-  /** Custom object-position, e.g. "50% 32%": overrides imagePosition when set */
   imageObjectPosition?: string;
   imageFit?: "cover" | "contain";
   imageWidth?: number;
@@ -36,31 +31,46 @@ export interface Achievement {
   content: string;
 }
 
-export function getAchievementBySlug(slug: string): Achievement | null {
-  const filePath = path.join(CONTENT_DIR, `${slug}.md`);
-  if (!fs.existsSync(filePath)) return null;
-
-  const raw = fs.readFileSync(filePath, "utf-8");
-  const { data, content } = matter(raw);
+export async function getAchievementBySlug(
+  slug: string,
+): Promise<Achievement | null> {
+  const row = await prisma.achievement.findUnique({ where: { slug } });
+  if (!row) return null;
 
   return {
-    slug,
-    frontmatter: data as AchievementMatter,
-    content,
+    slug: row.slug,
+    frontmatter: {
+      title: row.title,
+      date: row.date.toISOString().slice(0, 10),
+      description: row.description,
+      image: row.image ?? undefined,
+      category: row.category ?? undefined,
+      order: row.orderNum,
+      gallery: (row.gallery as AchievementGalleryItem[] | null) ?? undefined,
+      imagePosition:
+        (row.imagePosition as AchievementMatter["imagePosition"]) ?? undefined,
+      imageObjectPosition: row.imageObjectPosition ?? undefined,
+      imageFit: (row.imageFit as AchievementMatter["imageFit"]) ?? undefined,
+      imageWidth: row.imageWidth ?? undefined,
+      imageHeight: row.imageHeight ?? undefined,
+    },
+    content: row.bodyMarkdown,
   };
 }
 
-export function getAllAchievementSlugs(): string[] {
-  if (!fs.existsSync(CONTENT_DIR)) return [];
-  return fs
-    .readdirSync(CONTENT_DIR)
-    .filter((f) => f.endsWith(".md"))
-    .map((f) => f.replace(".md", ""));
+export async function getAllAchievementSlugs(): Promise<string[]> {
+  const rows = await prisma.achievement.findMany({ select: { slug: true } });
+  return rows.map((row) => row.slug);
 }
 
-export function getAllAchievements(): Achievement[] {
-  return getAllAchievementSlugs()
-    .map((slug) => getAchievementBySlug(slug))
-    .filter((a): a is Achievement => a !== null)
-    .sort((a, b) => a.frontmatter.order - b.frontmatter.order);
+export async function getAllAchievements(): Promise<Achievement[]> {
+  const rows = await prisma.achievement.findMany({
+    orderBy: { orderNum: "asc" },
+  });
+  const list: Achievement[] = [];
+  for (const row of rows) {
+    const item = await getAchievementBySlug(row.slug);
+    if (item) list.push(item);
+  }
+  return list;
 }
