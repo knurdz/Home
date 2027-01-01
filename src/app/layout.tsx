@@ -1,29 +1,27 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, JetBrains_Mono, Source_Serif_4, Geist } from "next/font/google";
+import { Space_Grotesk, JetBrains_Mono, Source_Serif_4 } from "next/font/google";
 import { BlogFontProvider } from "@/hooks/useBlogFont";
 import { READING_FONT_INIT_SCRIPT } from "@/lib/blog-font";
 import { resolveAssetUrlForMetadata } from "@/lib/static-assets";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'});
-
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
   variable: "--font-space-grotesk",
-  weight: ["400", "500", "600", "700"],
+  display: "swap",
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-jetbrains-mono",
-  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
 });
 
 const sourceSerif = Source_Serif_4({
   subsets: ["latin"],
   variable: "--font-source-serif",
-  weight: ["400", "600", "700"],
+  display: "swap",
 });
 
 const BASE_URL = "https://knurdz.org";
@@ -123,7 +121,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={cn("font-sans", geist.variable)}>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={cn(
+        "font-sans",
+        spaceGrotesk.variable,
+        jetbrainsMono.variable,
+        sourceSerif.variable,
+      )}
+    >
       <head>
         <link rel="icon" href="/favicon.ico" sizes="48x48" />
         <link
@@ -137,7 +144,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} ${sourceSerif.variable} bg-background text-foreground antialiased transition-colors duration-300 overflow-x-hidden`}
+        className="bg-background text-foreground antialiased transition-colors duration-300 overflow-x-hidden"
         style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}
       >
         <script

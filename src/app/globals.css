@@ -14,8 +14,8 @@
   --color-grid: var(--grid-color);
   --color-faded: var(--faded);
   --color-background-alt: var(--background-alt);
-  --font-heading: var(--font-sans);
-  --font-sans: var(--font-sans);
+  --font-heading: var(--font-space-grotesk);
+  --font-sans: var(--font-space-grotesk);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
