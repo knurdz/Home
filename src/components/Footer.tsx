@@ -185,7 +185,7 @@ export default function Footer() {
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2 md:gap-4">
             <p className="text-center md:text-left">
               &copy; {new Date().getFullYear()} Knurdz. All rights reserved.{" "}
-              <span className="text-green-500">v1.5.0</span>
+              <span className="text-green-500">v1.7.5</span>
             </p>
             <p className="hidden md:block text-xs text-muted/80 text-right shrink-0">
               {initialCommit}
