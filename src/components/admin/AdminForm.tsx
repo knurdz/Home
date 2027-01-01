@@ -2,6 +2,30 @@
 
 import { adminBtnPrimary } from "@/components/admin/admin-styles";
 
+export const adminFieldLabelClass =
+  "mono-font text-xs text-muted-foreground block";
+
+export function AdminField({
+  label,
+  htmlFor,
+  children,
+  className = "space-y-1",
+}: {
+  label: string;
+  htmlFor: string;
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <div className={className}>
+      <label htmlFor={htmlFor} className={adminFieldLabelClass}>
+        {label}
+      </label>
+      {children}
+    </div>
+  );
+}
+
 export function AdminFormActions({
   saveLabel = "Save",
   backHref,

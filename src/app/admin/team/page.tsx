@@ -8,6 +8,7 @@ import {
   deleteMember,
   deleteTeamRole,
 } from "@/app/admin/content-actions";
+import { AdminField } from "@/components/admin/AdminForm";
 import { adminInputClass, adminBtnPrimary } from "@/components/admin/admin-styles";
 
 export default async function AdminTeamPage() {
@@ -36,10 +37,23 @@ export default async function AdminTeamPage() {
         <h2 className="text-xl font-bold mono-font mb-4">Org roles</h2>
         <form action={createTeamRole} className="rounded-lg border border-dashed border-border p-4 space-y-2 mb-6 max-w-md">
           <p className="mono-font text-xs text-muted">Add role slot</p>
-          <input name="id" placeholder="id e.g. design" className={adminInputClass} />
-          <input name="title" required placeholder="Title" className={adminInputClass} />
-          <input name="memberGithub" placeholder="GitHub username" className={adminInputClass} />
-          <input name="level" type="number" defaultValue={3} className={adminInputClass} />
+          <AdminField label="Role ID" htmlFor="new-team-role-id">
+            <input id="new-team-role-id" name="id" placeholder="id e.g. design" className={adminInputClass} />
+          </AdminField>
+          <AdminField label="Title" htmlFor="new-team-role-title">
+            <input id="new-team-role-title" name="title" required placeholder="Title" className={adminInputClass} />
+          </AdminField>
+          <AdminField label="GitHub username" htmlFor="new-team-role-github">
+            <input
+              id="new-team-role-github"
+              name="memberGithub"
+              placeholder="GitHub username"
+              className={adminInputClass}
+            />
+          </AdminField>
+          <AdminField label="Level" htmlFor="new-team-role-level">
+            <input id="new-team-role-level" name="level" type="number" defaultValue={3} className={adminInputClass} />
+          </AdminField>
           <button type="submit" className={adminBtnPrimary}>
             Add role
           </button>

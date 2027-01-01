@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import ImageField from "@/components/admin/ImageField";
+import { AdminField } from "@/components/admin/AdminForm";
 import { adminInputClass, adminBtnPrimary } from "@/components/admin/admin-styles";
 
 export type GalleryRow = {
@@ -65,18 +66,24 @@ export default function RepeatableGalleryRows({
               Remove
             </button>
           </div>
-          <input
-            className={adminInputClass}
-            placeholder="id"
-            value={row.id}
-            onChange={(e) => update(index, { id: e.target.value })}
-          />
-          <input
-            className={adminInputClass}
-            placeholder="title"
-            value={row.title}
-            onChange={(e) => update(index, { title: e.target.value })}
-          />
+          <AdminField label="ID" htmlFor={`gallery-${index}-id`}>
+            <input
+              id={`gallery-${index}-id`}
+              className={adminInputClass}
+              placeholder="id"
+              value={row.id}
+              onChange={(e) => update(index, { id: e.target.value })}
+            />
+          </AdminField>
+          <AdminField label="Title" htmlFor={`gallery-${index}-title`}>
+            <input
+              id={`gallery-${index}-title`}
+              className={adminInputClass}
+              placeholder="title"
+              value={row.title}
+              onChange={(e) => update(index, { title: e.target.value })}
+            />
+          </AdminField>
           <ImageField
             name={`gallery-img-${index}`}
             label="Image"
@@ -86,30 +93,42 @@ export default function RepeatableGalleryRows({
             suppressName
             onPathChange={(src) => update(index, { src })}
           />
-          <input
-            className={adminInputClass}
-            placeholder="alt"
-            value={row.alt}
-            onChange={(e) => update(index, { alt: e.target.value })}
-          />
-          <input
-            type="date"
-            className={adminInputClass}
-            value={row.date}
-            onChange={(e) => update(index, { date: e.target.value })}
-          />
-          <input
-            className={adminInputClass}
-            placeholder="category"
-            value={row.category}
-            onChange={(e) => update(index, { category: e.target.value })}
-          />
-          <textarea
-            className={`${adminInputClass} min-h-[60px]`}
-            placeholder="description"
-            value={row.description}
-            onChange={(e) => update(index, { description: e.target.value })}
-          />
+          <AdminField label="Alt text" htmlFor={`gallery-${index}-alt`}>
+            <input
+              id={`gallery-${index}-alt`}
+              className={adminInputClass}
+              placeholder="alt"
+              value={row.alt}
+              onChange={(e) => update(index, { alt: e.target.value })}
+            />
+          </AdminField>
+          <AdminField label="Date" htmlFor={`gallery-${index}-date`}>
+            <input
+              id={`gallery-${index}-date`}
+              type="date"
+              className={adminInputClass}
+              value={row.date}
+              onChange={(e) => update(index, { date: e.target.value })}
+            />
+          </AdminField>
+          <AdminField label="Category" htmlFor={`gallery-${index}-category`}>
+            <input
+              id={`gallery-${index}-category`}
+              className={adminInputClass}
+              placeholder="category"
+              value={row.category}
+              onChange={(e) => update(index, { category: e.target.value })}
+            />
+          </AdminField>
+          <AdminField label="Description" htmlFor={`gallery-${index}-description`}>
+            <textarea
+              id={`gallery-${index}-description`}
+              className={`${adminInputClass} min-h-[60px]`}
+              placeholder="description"
+              value={row.description}
+              onChange={(e) => update(index, { description: e.target.value })}
+            />
+          </AdminField>
         </div>
       ))}
       <button type="button" onClick={addRow} className={adminBtnPrimary}>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { adminInputClass, adminBtnPrimary } from "@/components/admin/admin-styles";
 import AdminImagePreview from "@/components/admin/AdminImagePreview";
 import {
@@ -43,6 +43,8 @@ export default function ImageField({
     setPath(next);
     onPathChange?.(next);
   }
+  const pathInputId = useId();
+  const fileInputId = useId();
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -74,7 +76,7 @@ export default function ImageField({
 
   return (
     <div className="space-y-2">
-      <span className="mono-font text-xs text-muted-foreground">{label}</span>
+      <p className="mono-font text-xs text-muted-foreground">{label}</p>
       {!suppressName && (
         <input type="hidden" name={name} value={path} required={required && !path} />
       )}
@@ -87,26 +89,36 @@ export default function ImageField({
           objectFit={previewObjectFit}
         />
       )}
-      <div className="flex flex-wrap items-center gap-2">
-        <label className="cursor-pointer">
-          <span className={`${adminBtnPrimary} inline-block`}>
-            {uploading ? "Uploading…" : "Choose file"}
-          </span>
+      <div className="flex flex-wrap items-end gap-2">
+        <div className="space-y-1">
+          <span className="mono-font text-xs text-muted-foreground block">Upload file</span>
+          <label htmlFor={fileInputId} className="cursor-pointer">
+            <span className={`${adminBtnPrimary} inline-block`}>
+              {uploading ? "Uploading…" : "Choose file"}
+            </span>
+            <input
+              id={fileInputId}
+              type="file"
+              accept="image/*"
+              className="sr-only"
+              disabled={uploading}
+              onChange={onFileChange}
+            />
+          </label>
+        </div>
+        <div className="min-w-[12rem] flex-1 space-y-1">
+          <label htmlFor={pathInputId} className="mono-font text-xs text-muted-foreground block">
+            Image path
+          </label>
           <input
-            type="file"
-            accept="image/*"
-            className="sr-only"
-            disabled={uploading}
-            onChange={onFileChange}
+            id={pathInputId}
+            type="text"
+            value={path}
+            onChange={(e) => setPathBoth(e.target.value)}
+            placeholder="/uploads/… or /banner/…"
+            className={`${adminInputClass} w-full`}
           />
-        </label>
-        <input
-          type="text"
-          value={path}
-          onChange={(e) => setPathBoth(e.target.value)}
-          placeholder="/uploads/… or /banner/…"
-          className={`${adminInputClass} min-w-[12rem] flex-1`}
-        />
+        </div>
       </div>
       {error && <p className="text-xs text-red-400">{error}</p>}
     </div>

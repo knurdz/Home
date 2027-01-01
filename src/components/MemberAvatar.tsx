@@ -1,8 +1,8 @@
 "use client";
 
-import StaticImage from "@/components/StaticImage";
 import { useEffect, useMemo, useState } from "react";
 import { Member, withMemberImageVersion } from "@/data/members";
+import { rewriteMediaPath } from "@/lib/media-paths";
 
 interface MemberAvatarProps {
   member: Member;
@@ -22,17 +22,19 @@ function MemberImageAttempt({
   priority: boolean;
   onFailed: () => void;
 }) {
+  const src = rewriteMediaPath(path) ?? path;
+
   return (
-    <StaticImage
-      src={path}
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      key={src}
+      src={src}
       alt={alt}
-      fill
-      sizes="(max-width: 768px) 80px, 144px"
-      className="object-cover transition-opacity duration-300"
-      onError={onFailed}
-      priority={priority}
+      decoding="async"
       loading={priority ? "eager" : "lazy"}
-      fallbackWidth={256}
+      fetchPriority={priority ? "high" : "auto"}
+      className="absolute inset-0 h-full w-full object-cover transition-opacity duration-300"
+      onError={onFailed}
     />
   );
 }

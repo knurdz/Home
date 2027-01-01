@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { adminInputClass } from "@/components/admin/admin-styles";
@@ -16,13 +16,16 @@ export default function MarkdownField({
   defaultValue?: string;
   rows?: number;
 }) {
+  const textareaId = useId();
   const [value, setValue] = useState(defaultValue);
   const [showPreview, setShowPreview] = useState(false);
 
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between gap-2">
-        <span className="mono-font text-xs text-muted">{label}</span>
+        <label htmlFor={textareaId} className="mono-font text-xs text-muted">
+          {label}
+        </label>
         <button
           type="button"
           className="text-xs mono-font text-green-500 hover:underline"
@@ -37,6 +40,7 @@ export default function MarkdownField({
         </div>
       ) : (
         <textarea
+          id={textareaId}
           name={name}
           value={value}
           onChange={(e) => setValue(e.target.value)}
