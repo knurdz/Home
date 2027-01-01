@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { badgeConfig, type BannerSlide } from "@/data/banners";
+import { rewriteMediaPath } from "@/lib/media-paths";
 const AUTO_PLAY_MS = 3000;
 const TRANSITION_MS = 350;
 
@@ -39,7 +40,7 @@ function SlideContent({
   priorityImage: boolean;
 }) {
   const badge = badgeConfig[slide.badge];
-  const imageSrc = slide.image;
+  const imageSrc = rewriteMediaPath(slide.image) ?? slide.image;
 
   return (
     <>

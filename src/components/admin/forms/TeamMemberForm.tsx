@@ -1,6 +1,7 @@
 "use client";
 
 import ImageField from "@/components/admin/ImageField";
+import { AdminField } from "@/components/admin/AdminForm";
 import { adminInputClass, adminBtnPrimary } from "@/components/admin/admin-styles";
 import { saveMember, saveTeamRole } from "@/app/admin/content-actions";
 
@@ -19,17 +20,39 @@ export function MemberEditForm({
     sortOrder: number;
   };
 }) {
+  const p = member.id;
+
   return (
     <form action={saveMember} className="space-y-2 rounded-lg border border-border p-4">
       <input type="hidden" name="id" value={member.id} />
-      <input name="name" defaultValue={member.name} className={adminInputClass} />
-      <input name="nickname" defaultValue={member.nickname ?? ""} className={adminInputClass} />
-      <input name="role" defaultValue={member.role} className={adminInputClass} />
+      <AdminField label="Name" htmlFor={`${p}-name`}>
+        <input id={`${p}-name`} name="name" defaultValue={member.name} className={adminInputClass} />
+      </AdminField>
+      <AdminField label="Nickname" htmlFor={`${p}-nickname`}>
+        <input id={`${p}-nickname`} name="nickname" defaultValue={member.nickname ?? ""} className={adminInputClass} />
+      </AdminField>
+      <AdminField label="Role" htmlFor={`${p}-role`}>
+        <input id={`${p}-role`} name="role" defaultValue={member.role} className={adminInputClass} />
+      </AdminField>
       <ImageField name="image" label="Photo" defaultValue={member.image} folder="team" />
-      <input name="github" defaultValue={member.github ?? ""} className={adminInputClass} />
-      <input name="linkedin" defaultValue={member.linkedin ?? ""} className={adminInputClass} />
-      <input name="sortOrder" type="number" defaultValue={member.sortOrder} className={adminInputClass} />
-      <textarea name="bio" defaultValue={member.bio} className={`${adminInputClass} min-h-[80px]`} />
+      <AdminField label="GitHub" htmlFor={`${p}-github`}>
+        <input id={`${p}-github`} name="github" defaultValue={member.github ?? ""} className={adminInputClass} />
+      </AdminField>
+      <AdminField label="LinkedIn" htmlFor={`${p}-linkedin`}>
+        <input id={`${p}-linkedin`} name="linkedin" defaultValue={member.linkedin ?? ""} className={adminInputClass} />
+      </AdminField>
+      <AdminField label="Sort order" htmlFor={`${p}-sortOrder`}>
+        <input
+          id={`${p}-sortOrder`}
+          name="sortOrder"
+          type="number"
+          defaultValue={member.sortOrder}
+          className={adminInputClass}
+        />
+      </AdminField>
+      <AdminField label="Bio" htmlFor={`${p}-bio`}>
+        <textarea id={`${p}-bio`} name="bio" defaultValue={member.bio} className={`${adminInputClass} min-h-[80px]`} />
+      </AdminField>
       <button type="submit" className={adminBtnPrimary}>
         Save member
       </button>
@@ -48,13 +71,34 @@ export function TeamRoleEditForm({
     sortOrder: number;
   };
 }) {
+  const p = role.id;
+
   return (
     <form action={saveTeamRole} className="space-y-2 rounded-lg border border-border p-4">
       <input type="hidden" name="id" value={role.id} />
-      <input name="title" defaultValue={role.title} className={adminInputClass} />
-      <input name="memberGithub" defaultValue={role.memberGithub} className={adminInputClass} />
-      <input name="level" type="number" defaultValue={role.level} className={adminInputClass} />
-      <input name="sortOrder" type="number" defaultValue={role.sortOrder} className={adminInputClass} />
+      <AdminField label="Title" htmlFor={`${p}-title`}>
+        <input id={`${p}-title`} name="title" defaultValue={role.title} className={adminInputClass} />
+      </AdminField>
+      <AdminField label="GitHub username" htmlFor={`${p}-memberGithub`}>
+        <input
+          id={`${p}-memberGithub`}
+          name="memberGithub"
+          defaultValue={role.memberGithub}
+          className={adminInputClass}
+        />
+      </AdminField>
+      <AdminField label="Level" htmlFor={`${p}-level`}>
+        <input id={`${p}-level`} name="level" type="number" defaultValue={role.level} className={adminInputClass} />
+      </AdminField>
+      <AdminField label="Sort order" htmlFor={`${p}-sortOrder`}>
+        <input
+          id={`${p}-sortOrder`}
+          name="sortOrder"
+          type="number"
+          defaultValue={role.sortOrder}
+          className={adminInputClass}
+        />
+      </AdminField>
       <button type="submit" className={adminBtnPrimary}>
         Save role
       </button>

@@ -1,8 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
+import { AdminField } from "@/components/admin/AdminForm";
 
 export default function MediaUploadForm() {
+  const folderId = useId();
+  const fileId = useId();
   const [path, setPath] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -36,13 +39,18 @@ export default function MediaUploadForm() {
   return (
     <div className="space-y-4 max-w-lg">
       <form onSubmit={onSubmit} className="space-y-3">
-        <input
-          name="folder"
-          defaultValue="media"
-          placeholder="Subfolder"
-          className="w-full rounded border border-border bg-background px-3 py-2 text-sm"
-        />
-        <input name="file" type="file" accept="image/*" required className="text-sm" />
+        <AdminField label="Subfolder" htmlFor={folderId}>
+          <input
+            id={folderId}
+            name="folder"
+            defaultValue="media"
+            placeholder="Subfolder"
+            className="w-full rounded border border-border bg-background px-3 py-2 text-sm"
+          />
+        </AdminField>
+        <AdminField label="Image file" htmlFor={fileId}>
+          <input id={fileId} name="file" type="file" accept="image/*" required className="text-sm" />
+        </AdminField>
         <button
           type="submit"
           disabled={loading}
